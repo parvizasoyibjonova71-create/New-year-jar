@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>New Year wish jar</title>
+<meta name="claude:search" content="A New Year wish jar. The visitor picks a number from 1 to 27, a numbered paper star flies out of a glass jar and unfolds into a note with a warm, dreamy wish for 2027. Navy night sky full of twinkling colourful paper stars. Also known as a fortune jar, wish jar or prediction jar.">
+<meta property="og:title" content="New Year wish jar"><meta property="og:description" content="Think of a number from 1 to 27 and open your wish for 2027">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Nunito:wght@400;700&family=Yeseva+One&display=swap">
+<style>
+:root{color-scheme:dark;--sky:#0b1a4a;--gold:#f0cf86;--ink:#f6f0df;--paper:#fdf3d9;--dark:#1a2350}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(#081236,#142a6e 62%,#3a5299) fixed;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:22px 16px 18px;gap:8px}
+h1{font:400 clamp(32px,8vw,48px)/1.08 'Yeseva One',Georgia,serif;margin:0;text-wrap:balance}
+p{margin:8px 0 0}
+#jar{width:min(100%,430px,60vh);min-width:300px;overflow:visible;display:block}
+.s{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.s .b{transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.s:hover .b{transform:scale(1.1)}
+.s:focus-visible path{stroke:#fff;stroke-width:9}
+.s text{font:700 19px Nunito,sans-serif;fill:var(--dark);text-anchor:middle;pointer-events:none}
+.s.open path{fill:#2b438c;stroke:#2b438c}.s.open .f{stroke:none}.s.open text{fill:#dfe6ff}
+#lid{transition:transform .45s ease}
+.up #lid{transform:translate(38px,-26px) rotate(14deg);transform-origin:200px 60px}
+button{font:700 17px Nunito,sans-serif;min-height:48px;padding:10px 24px;border-radius:24px;border:1.5px solid var(--gold);background:var(--gold);color:var(--dark);cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.q{background:none;color:inherit;border-color:currentColor}
+#reset{border:0;font-weight:400;font-size:15px;text-decoration:underline;min-height:44px}
+nav,.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+dialog{border:0;padding:34px 24px 26px;width:min(92vw,430px);background:var(--paper);color:var(--dark);border-radius:6px;text-align:center;box-shadow:0 24px 70px #030922;margin:auto}
+dialog[open]{animation:un .5s ease}
+dialog::backdrop{background:#050c2acc}
+dialog h2{font:400 22px 'Yeseva One',Georgia,serif;margin:4px 0 14px;color:#8a5a10}
+#wish{font:400 clamp(27px,7.4vw,34px)/1.25 'Marck Script',cursive;margin:0 0 26px;text-wrap:balance}
+.t{animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
+header{text-shadow:0 0 10px #081236,0 0 4px #081236}
+@keyframes un{from{transform:scaleY(.08) rotate(-3deg);opacity:.3}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg id="sky" aria-hidden="true"></svg>
+<main>
+<header><h1>New Year wish jar</h1><p>Think of a number from 1 to 27, then tap your star</p></header>
+<svg id="jar" viewBox="22 14 356 506" role="group" aria-label="Jar of stars">
+<defs><linearGradient id="g" x2="1"><stop stop-color="#b9d3ff" stop-opacity=".36"/><stop offset=".25" stop-color="#b9d3ff" stop-opacity=".08"/><stop offset="1" stop-color="#b9d3ff" stop-opacity=".25"/></linearGradient>
+<linearGradient id="m" x2="1"><stop stop-color="#fbe6b0"/><stop offset=".5" stop-color="#d9a94e"/><stop offset="1" stop-color="#9a6a22"/></linearGradient></defs>
+<ellipse cx="206" cy="502" rx="164" ry="15" fill="#081236" opacity=".55"/>
+<path id="glass" d="M98 92V112C98 134 34 142 34 192V458Q34 502 78 502H322Q366 502 366 458V192C366 142 302 134 302 112V92Z" fill="url(#g)"/>
+<g id="stars"></g><g id="glint" pointer-events="none"></g>
+<g pointer-events="none" fill="none" stroke-linecap="round"><path d="M98 92V112C98 134 34 142 34 192V458Q34 502 78 502H322Q366 502 366 458V192C366 142 302 134 302 112V92" stroke="#dbe7ff" stroke-width="3"/><path d="M52 206V420" stroke="#fff" stroke-width="7" opacity=".5"/><path d="M64 168Q76 154 96 146" stroke="#fff" stroke-width="7" opacity=".5"/><ellipse cx="200" cy="92" rx="102" ry="9" stroke="#dbe7ff" stroke-width="3"/></g>
+<g pointer-events="none"><path d="M96 118Q200 140 304 118" fill="none" stroke="#c8354a" stroke-width="10"/><path d="M200 128C160 98 146 130 160 142S186 140 200 128C240 98 254 130 240 142S214 140 200 128Z" fill="#c8354a"/><path d="M196 130 176 172 190 168 200 136 214 170 226 164 204 130Z" fill="#9d2237"/><circle cx="200" cy="129" r="8" fill="#e4576a"/></g>
+<g id="lid" pointer-events="none"><path d="M90 46Q90 34 104 34H296Q310 34 310 46V80Q310 90 298 90H102Q90 90 90 80Z" fill="url(#m)"/><path d="M90 50H310M90 78H310" stroke="#7d541a" stroke-width="1.5" opacity=".6"/><text x="200" y="72" text-anchor="middle" font-family="Yeseva One,Georgia,serif" font-size="25" fill="#1a2350">2027</text></g>
+</svg>
+<nav><button id="rnd">Surprise me</button><button id="reset" class="q" hidden>Put all the stars back</button></nav>
+</main>
+<dialog id="note" aria-labelledby="num"><h2 id="num"></h2><p id="wish"></p><div class="row"><button id="more">Close</button><button id="copy" class="q">Copy</button></div></dialog>
+<script>
+{
+// ===== WISHES: edit any text between the quotes, keep 27 lines =====
+const W=[
+"May the dream you keep secret come true this year",
+"May you meet someone who feels like home",
+"May this be the year you finally begin",
+"May good news find you when you least expect it",
+"May you see a place you have only dreamed about",
+"May the people you love be healthy and close to you",
+"May you be proud of yourself more often",
+"May your hard work turn into something beautiful",
+"May you wake up excited for the day ahead",
+"May a little magic find you on an ordinary day",
+"May you find a friend who stays for life",
+"May you be brave when it matters most",
+"May your heart feel light again",
+"May the right doors open for you at the right time",
+"May you laugh until your cheeks hurt",
+"May love come gently and stay for a long time",
+"May you always have time for the things you love",
+"May you let go of what makes you sad",
+"May someone tell you exactly the words you need to hear",
+"May your biggest dream become your next plan",
+"May your nights be full of stars and your mornings full of hope",
+"May you never forget how far you have come",
+"May the kindness you give come back to you",
+"May you find a song, a book or a person that changes your year",
+"May your home be warm and full of laughter",
+"May you believe in yourself, even on the hard days",
+"May you look back on 2027 and say, \"That was my year\""
+];
+const $=i=>document.getElementById(i),K='wishjar-open',N=W.length;
+let open=[],busy=false,last=null;
+try{open=(JSON.parse(localStorage.getItem(K))||[]).filter(n=>n>=1&&n<=N)}catch{}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(open))}catch{}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pt=(r,a)=>[r*Math.sin(a),-r*Math.cos(a)].map(v=>v.toFixed(1)).join(' ');
+const P=[...Array(10)].map((_,i)=>pt(i%2?12:21,i*Math.PI/5)),D='M'+P.join('L')+'Z',F=P.filter((_,i)=>i%2).map(p=>'M0 0L'+p).join('');
+const C=['#f4cf7c','#fdf0cf','#a9c6ff','#f3a9ae','#e8b557'];
+const pos=[];[[458,6],[408,5],[358,6],[308,5],[258,5]].forEach(([y,c],r)=>{for(let i=0;i<c;i++)pos.push([200+(i-(c-1)/2)*52,y+((i*7+r*3)%5-2)*2.5])});
+// numbers are shuffled so finding yours is part of the fun
+$('stars').innerHTML=pos.map(([x,y],i)=>{const n=(i*10+6)%N+1,c=C[(i*3+(i>>2))%5];return `<g class="s" data-n="${n}" role="button" tabindex="0" aria-label="Star ${n}" transform="translate(${x} ${y})"><circle r="26" fill="transparent"/><g class="b"><g transform="rotate(${(i*37)%50-25})"><path d="${D}" fill="${c}" stroke="${c}" stroke-width="9" stroke-linejoin="round"/><path class="f" d="${F}" stroke="#7d541a" stroke-width="1" opacity=".3" fill="none"/></g><text y="7">${n}</text></g></g>`}).join('');
+const paint=()=>{document.querySelectorAll('.s').forEach(s=>{const o=open.includes(+s.dataset.n);s.classList.toggle('open',o);s.setAttribute('aria-label','Star '+s.dataset.n+(o?', already opened':''))});$('reset').hidden=!open.length};
+async function pick(s){
+ if(busy)return;busy=true;const n=+s.dataset.n;last=s;
+ if(!calm){
+  $('jar').classList.add('up');$('stars').append(s);
+  const [x,y]=s.getAttribute('transform').match(/[\d.]+/g).map(Number),T=(a,b,k,r)=>`translate(${a}px,${b}px) scale(${k}) rotate(${r}deg)`;
+  try{await s.animate([{transform:T(x,y,1,0)},{transform:T(200,150,1.1,120),offset:.5},{transform:T(200,60,1.5,260),offset:.75},{transform:T(200,150,3,360),opacity:.9}],{duration:1050,easing:'ease-in-out'}).finished}catch{}
+ }
+ $('num').textContent='Star '+n;$('wish').textContent=W[n-1];$('copy').textContent='Copy';
+ if(!open.includes(n))open.push(n);save();paint();$('note').showModal();busy=false;
+}
+$('stars').addEventListener('click',e=>{const s=e.target.closest('.s');if(s)pick(s)});
+$('stars').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e.target.closest('.s'))}});
+$('rnd').onclick=()=>{const a=[...document.querySelectorAll('.s')],f=a.filter(s=>!open.includes(+s.dataset.n)),l=f.length?f:a;pick(l[Math.random()*l.length|0])};
+$('reset').onclick=()=>{open=[];save();paint()};
+$('more').onclick=()=>$('note').close();
+$('note').onclick=e=>{if(e.target===$('note'))$('note').close()};
+$('note').onclose=()=>{$('jar').classList.remove('up');last?.focus({preventScroll:true})};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('My 2027 wish: '+$('wish').textContent);$('copy').textContent='Copied'}catch{$('copy').textContent='Select the text to copy'}};
+// sky: tiny dots, twinkling paper stars like the ones in the jar, bright glints, snowy hills
+const G='M0-10Q.9-.9 10 0 .9.9 0 10-.9.9-10 0-.9-.9 0-10Z';
+const tw=r=>`style="animation-duration:${(1.8+r()*3).toFixed(2)}s;animation-delay:-${(r()*5).toFixed(2)}s"`;
+const rng=z=>()=>(z=z*16807%2147483647)/2147483647;
+const sky=()=>{const w=innerWidth,h=innerHeight,r=rng(11);let o='';
+ for(let i=0;i<130;i++)o+=`<circle cx="${r()*w}" cy="${r()*h*.85}" r="${.5+r()*1.2}" fill="#fff" opacity="${.3+r()*.6}"/>`;
+ const cols=Math.max(5,Math.round(w/80)),rows=Math.max(8,Math.round(h/80));
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const X=(x+.15+r()*.7)*w/cols,Y=(y+.15+r()*.7)*h*.9/rows,k=r(),c=C[r()*5|0];if(Y<130&&Math.abs(X-w/2)<Math.min(w*.47,270))continue;
+  o+=k<.5?`<g transform="translate(${X} ${Y}) rotate(${r()*70}) scale(${.22+r()*.3})"><path class="t" ${tw(r)} d="${D}" fill="${c}" stroke="${c}" stroke-width="9" stroke-linejoin="round"/></g>`
+   :k<.85?`<g transform="translate(${X} ${Y}) scale(${.5+r()*.8})"><path class="t" ${tw(r)} d="${G}" fill="#fff6d8"/></g>`:''}
+ o+=`<path d="M0 ${h*.84}Q${w*.3} ${h*.76} ${w*.6} ${h*.84}T${w} ${h*.8}V${h}H0Z" fill="#2a4186"/><path d="M0 ${h*.9}Q${w*.45} ${h*.83} ${w} ${h*.91}V${h}H0Z" fill="#1b2f6e"/>`;
+ $('sky').innerHTML=o};
+{const r=rng(5),g=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path class="t" ${tw(r)} d="${G}" fill="#fff"/></g>`;
+ $('glint').innerHTML=pos.map(([x,y],i)=>i%2?'':g(x+17,y-17,.7+r()*.4)).join('')+[...Array(9)].map(()=>g(70+r()*260,170+r()*60,.5+r()*.7)).join('')}
+let sw=0;addEventListener('resize',()=>{if(innerWidth!==sw){sw=innerWidth;sky()}});sw=innerWidth;sky();paint();
+}
+</script></body></html>
